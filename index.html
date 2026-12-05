@@ -34,12 +34,22 @@
   --glow:rgba(226,199,153,.22);
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;overflow-x:clip}
-body{background:var(--bg);color:var(--tx);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
+body{background:transparent;color:var(--tx);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
 .w{max-width:1160px;margin:0 auto;padding:0 22px;position:relative}
 h1,h2,h3,.logo,.stats b,.n{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.03em}
+
+#bg-stage{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);will-change:transform}
+.o1{width:620px;height:620px;top:-170px;right:-130px;background:radial-gradient(circle,rgba(226,199,153,.12),transparent 70%);animation:d1 20s ease-in-out infinite alternate}
+.o2{width:580px;height:580px;bottom:-170px;left:-130px;background:radial-gradient(circle,rgba(168,124,79,.08),transparent 70%);animation:d2 25s ease-in-out infinite alternate}
+.o3{width:520px;height:520px;top:36%;left:32%;background:radial-gradient(circle,rgba(110,100,145,.07),transparent 70%);animation:d3 18s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(-56px,46px) scale(1.1)}}
+@keyframes d2{to{transform:translate(58px,-44px) scale(1.12)}}
+@keyframes d3{to{transform:translate(-40px,-34px) scale(1.08)}}
+#dust{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 nav{position:sticky;top:14px;margin:14px auto 0;z-index:40;width:min(1120px,calc(100% - 28px));background:rgba(12,12,16,.58);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.38);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
 nav.scrolled{background:rgba(10,10,14,.84);border-color:rgba(226,199,153,.22);box-shadow:0 18px 46px rgba(0,0,0,.6)}
@@ -72,11 +82,6 @@ h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-s
 #hero{min-height:calc(100vh - 74px);display:flex;align-items:center;padding:56px 0 84px;overflow:hidden}
 #hero:after,#contact:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 68% 58% at 50% 42%,rgba(226,199,153,.07),transparent 72%);z-index:0}
 #hero .w,#contact .w{z-index:1}
-.aur{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;animation:fl 18s ease-in-out infinite alternate}
-.a1{width:540px;height:540px;background:rgba(226,199,153,.07);top:-160px;right:-100px}
-.a2{width:460px;height:460px;background:rgba(212,175,122,.06);bottom:-160px;left:-100px;animation-delay:-6s}
-.a3{width:320px;height:320px;background:rgba(243,223,182,.04);top:42%;left:45%;animation-delay:-10s}
-@keyframes fl{to{transform:translate(45px,32px) scale(1.1)}}
 
 .hg{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:64px;align-items:center}
 .hg>div:first-child{position:relative;z-index:2;min-width:0}
@@ -87,17 +92,17 @@ h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-s
 
 .col{position:relative;height:410px;min-width:0}
 .col img{position:absolute;height:auto;background:var(--poster);border-radius:18px;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 56px rgba(0,0,0,.7);object-fit:contain;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .38s ease,border-color .35s ease,box-shadow .35s ease;animation:bob 5.8s ease-in-out infinite}
-.col img:nth-child(1){top:24px;left:0;width:45%;aspect-ratio:1170/1460;transform:rotate(-3deg);z-index:2}
-.col img:nth-child(2){top:52px;left:27%;width:47%;aspect-ratio:1170/1453;transform:rotate(0deg);animation-delay:-1.9s;z-index:4;box-shadow:0 30px 72px rgba(0,0,0,.82)}
-.col img:nth-child(3){top:10px;right:0;width:41%;aspect-ratio:9/16;transform:rotate(3deg);animation-delay:-3.8s;z-index:3}
+.col img:nth-child(1){top:36px;left:0;width:44%;aspect-ratio:1170/1460;transform:rotate(-3deg);z-index:2}
+.col img:nth-child(2){top:12px;left:30%;width:40%;aspect-ratio:9/16;transform:rotate(0deg);animation-delay:-1.9s;z-index:4;box-shadow:0 30px 72px rgba(0,0,0,.85);border-color:rgba(226,199,153,.24)}
+.col img:nth-child(3){top:36px;right:0;width:44%;aspect-ratio:1170/1453;transform:rotate(3deg);animation-delay:-3.8s;z-index:3}
 .col:hover img{opacity:.75}
 .col img:hover{opacity:1!important;z-index:20;transform:rotate(0deg) scale(1.05);border-color:var(--ac);box-shadow:0 28px 72px rgba(0,0,0,.86),0 0 28px rgba(226,199,153,.28);animation-play-state:paused}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
 
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:68px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .stats div{background:var(--surface);padding:26px 20px;text-align:center;position:relative;overflow:hidden;transition:background-color .3s}
-.stats div:before,.card:before,.ind div:before,.links a:before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),rgba(226,199,153,.04),transparent 62%);opacity:0;transition:opacity .3s ease;pointer-events:none}
-.stats div:hover:before,.card:hover:before,.ind div:hover:before,.links a:hover:before{opacity:1}
+.stats div:before,.card:before,.ind div:before,.links a:before,.pcard:before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),rgba(226,199,153,.04),transparent 62%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.stats div:hover:before,.card:hover:before,.ind div:hover:before,.links a:hover:before,.pcard:hover:before{opacity:1}
 .stats div:hover{background:var(--elev)}
 .stats b{display:block;font-size:clamp(22px,2.5vw,28px);font-weight:700;line-height:1.15;margin-bottom:6px;background:linear-gradient(135deg,#f5f2eb,#e2c799);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats span{font-size:13px;color:var(--mu);display:block}
@@ -127,14 +132,29 @@ h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-s
 .me p{color:var(--mu);margin-bottom:26px;font-size:17px;max-width:580px}
 .me h2 em{display:inline-block}
 
-.reel{display:grid;gap:14px;margin:0 -22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.strip{overflow:hidden;padding:16px 0;border-block:1px dashed var(--line)}
-.trk{display:flex;gap:18px;width:max-content;animation:sl 36s linear infinite}
-.strip.r .trk{animation-direction:reverse;animation-duration:44s}
-.strip:hover .trk{animation-play-state:paused}
-.strip img{height:270px;width:auto;border-radius:16px;border:1px solid var(--line);cursor:zoom-in;flex:none;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .35s ease,box-shadow .35s ease;background:var(--poster)}
-.strip img:hover{transform:translateY(-6px) scale(1.05);border-color:var(--line-hover);box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 24px rgba(226,199,153,.2)}
-@keyframes sl{to{transform:translateX(-50%)}}
+.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wcard{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--poster);aspect-ratio:4/5;cursor:zoom-in;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .35s ease,box-shadow .35s ease}
+.wcard:hover{transform:translateY(-6px);border-color:var(--line-hover);box-shadow:0 24px 54px rgba(0,0,0,.7),0 0 26px rgba(226,199,153,.16)}
+.wcard img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.wcard:hover img{transform:scale(1.06)}
+.wcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:58px 18px 16px;background:linear-gradient(to top,rgba(7,7,9,.94) 0%,rgba(7,7,9,.72) 55%,transparent 100%);pointer-events:none}
+.wcard figcaption strong{display:block;font-size:15px;font-weight:600;color:var(--tx);line-height:1.3}
+.wcard figcaption span{display:inline-block;margin-top:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600}
+
+.pkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px;align-items:stretch}
+.pcard{background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:30px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
+.pcard:hover{border-color:var(--line-hover);background:var(--elev);transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 26px rgba(226,199,153,.12)}
+.pcard.pop{border-color:rgba(226,199,153,.42);background:rgba(226,199,153,.035);box-shadow:0 20px 54px rgba(0,0,0,.5),0 0 28px rgba(226,199,153,.08)}
+.ptag{position:absolute;top:20px;right:20px;padding:4px 11px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#070709;background:linear-gradient(135deg,#f3dfb6,#d4af7a)}
+.pcard h3{font-size:20px;font-weight:600;color:var(--tx);margin-bottom:8px;padding-right:84px}
+.pprice{font-family:"Plus Jakarta Sans",sans-serif;font-size:24px;font-weight:700;color:var(--ac);letter-spacing:-.02em;margin-bottom:8px}
+.pprice small{font-size:13px;font-weight:500;color:var(--mu)}
+.psub{font-size:13.5px;color:var(--mu);margin-bottom:20px;line-height:1.45}
+.pcard ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:9px;flex:1}
+.pcard li{font-size:14px;color:rgba(245,242,235,.84);padding-left:18px;position:relative}
+.pcard li:before{content:"✦";position:absolute;left:0;top:1px;font-size:10px;color:var(--ac)}
+.pcard .btn{width:100%}
+.pnote{margin-top:26px;color:var(--mu);font-size:14px;text-align:center}
 
 .vw{position:relative;margin:0 -22px}
 .vg{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:20px 22px 28px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
@@ -205,15 +225,19 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
 .reveal.active{opacity:1;transform:none}
-.stats .reveal:nth-child(2),.grid .reveal:nth-child(2),.ind .reveal:nth-child(2),.tl .reveal:nth-child(2){transition-delay:80ms,80ms,0ms,0ms,0ms}
-.stats .reveal:nth-child(3),.grid .reveal:nth-child(3),.ind .reveal:nth-child(3),.tl .reveal:nth-child(3){transition-delay:160ms,160ms,0ms,0ms,0ms}
-.stats .reveal:nth-child(4),.grid .reveal:nth-child(4),.ind .reveal:nth-child(4),.tl .reveal:nth-child(4){transition-delay:240ms,240ms,0ms,0ms,0ms}
-.grid .reveal:nth-child(5),.ind .reveal:nth-child(5){transition-delay:320ms,320ms,0ms,0ms,0ms}
-.grid .reveal:nth-child(6){transition-delay:400ms,400ms,0ms,0ms,0ms}
+.stats .reveal:nth-child(2),.grid .reveal:nth-child(2),.ind .reveal:nth-child(2),.tl .reveal:nth-child(2),.wgrid .reveal:nth-child(2),.pkg .reveal:nth-child(2){transition-delay:80ms,80ms,0ms,0ms,0ms}
+.stats .reveal:nth-child(3),.grid .reveal:nth-child(3),.ind .reveal:nth-child(3),.tl .reveal:nth-child(3),.wgrid .reveal:nth-child(3),.pkg .reveal:nth-child(3){transition-delay:160ms,160ms,0ms,0ms,0ms}
+.stats .reveal:nth-child(4),.grid .reveal:nth-child(4),.ind .reveal:nth-child(4),.tl .reveal:nth-child(4),.wgrid .reveal:nth-child(4){transition-delay:240ms,240ms,0ms,0ms,0ms}
+.grid .reveal:nth-child(5),.ind .reveal:nth-child(5),.wgrid .reveal:nth-child(5){transition-delay:320ms,320ms,0ms,0ms,0ms}
+.grid .reveal:nth-child(6),.wgrid .reveal:nth-child(6){transition-delay:400ms,400ms,0ms,0ms,0ms}
 .grid .reveal:nth-child(7){transition-delay:480ms,480ms,0ms,0ms,0ms}
-.card.reveal:hover,.ind .reveal:hover,.stats .reveal:hover{transition-delay:0ms!important}
+.card.reveal:hover,.ind .reveal:hover,.stats .reveal:hover,.wcard.reveal:hover,.pcard.reveal:hover{transition-delay:0ms!important}
 
-@media(max-width:960px){nav ul{display:none}}
+@media(max-width:960px){
+  nav ul{display:none}
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pkg{grid-template-columns:1fr}
+}
 @media(max-width:860px){
   section{padding:76px 0}
   #hero{min-height:auto;padding:38px 0 68px}
@@ -222,7 +246,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .me{grid-template-columns:1fr}
   .me img{max-width:340px;margin:0 auto}
-  .strip img{height:195px}
 }
 @media(max-width:760px){
   .vg .vc{height:380px}
@@ -235,15 +258,22 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   nav .btn{padding:8px 14px;font-size:12px}
   .col{height:310px}
   .stats{grid-template-columns:1fr}
+  .wgrid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
-  .trk,.ttrk,.mq div,.col img,.aur{animation:none}
-  .strip,.tools2{overflow-x:auto}
+  .ttrk,.mq div,.col img,.orb{animation:none}
+  .tools2{overflow-x:auto}
   .reveal,.vc{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
+<div id="bg-stage" aria-hidden="true">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <canvas id="dust"></canvas>
+</div>
 <nav>
   <div class="w">
     <a href="#hero" class="logo"><span>MOHAMED NASEEM</span><span class="dot">·</span><small>nazee<b>.</b>studio</small></a>
@@ -261,7 +291,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
 </nav>
 
 <section id="hero">
-  <i class="aur a1"></i><i class="aur a2"></i><i class="aur a3"></i>
   <div class="w">
     <div class="hg">
       <div>
@@ -274,9 +303,11 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
         </div>
       </div>
       <div class="col">
+        <!-- Replace with commercial hero poster 1 -->
         <img width="1170" height="1460" alt="DataNerdz AI CV Champ competition poster" src="assets/images/poster-datanerdz.jpg">
-        <img width="1170" height="1453" alt="EGS Pillay Campus to Corporate HR Conference poster" src="assets/images/poster-egs-hr.jpg">
         <img width="270" height="480" alt="Retail product promo reel thumbnail frame" src="assets/images/poster1.jpg">
+        <!-- Replace with commercial hero poster 2 -->
+        <img width="1170" height="1453" alt="EGS Pillay Campus to Corporate HR Conference poster" src="assets/images/poster-egs-hr.jpg">
       </div>
     </div>
     <div class="stats">
@@ -293,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
 <section id="me">
   <div class="w reveal">
     <div class="me">
-      <img width="900" height="1124" loading="lazy" alt="Mohamed Naseem, freelance video editor and digital marketer in the UAE" src="assets/images/naseem.jpg">
+      <img width="900" height="1124" alt="Mohamed Naseem, freelance video editor and digital marketer in the UAE" src="assets/images/naseem.jpg">
       <div>
         <div class="eyebrow">About</div>
         <h2>Hi, I'm <em>Mohamed Naseem.</em></h2>
@@ -343,32 +374,20 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   <div class="w reveal">
     <div class="eyebrow">03 / Visual Work</div>
     <h2>Selected visuals</h2>
-    <p class="lead">Posters and frames from my branding, campaign and video work. Hover to pause, tap an image to enlarge.</p>
-    <div class="reel">
-      <div class="strip l">
-        <div class="trk">
-          <img width="1280" height="1280" alt="Top 2% Scientists alumni feature poster for E.G.S. Pillay Engineering College" src="assets/images/visual1.jpg">
-          <img width="1440" height="1152" alt="Achievements and campaign collage for E.G.S. Pillay Group of Institutions" src="assets/images/visual2.jpg">
-          <img width="1080" height="1350" alt="Blood donation camp poster" src="assets/images/visual3.jpg">
-          <img width="1080" height="1080" alt="Academic partner recognition photo with Unique MEP" src="assets/images/visual4.jpg">
-          <img width="1280" height="1280" alt="" aria-hidden="true" src="assets/images/visual1.jpg">
-          <img width="1440" height="1152" alt="" aria-hidden="true" src="assets/images/visual2.jpg">
-          <img width="1080" height="1350" alt="" aria-hidden="true" src="assets/images/visual3.jpg">
-          <img width="1080" height="1080" alt="" aria-hidden="true" src="assets/images/visual4.jpg">
-        </div>
-      </div>
-      <div class="strip r">
-        <div class="trk">
-          <img width="1080" height="1080" alt="" aria-hidden="true" src="assets/images/visual4.jpg">
-          <img width="1080" height="1350" alt="" aria-hidden="true" src="assets/images/visual3.jpg">
-          <img width="1440" height="1152" alt="" aria-hidden="true" src="assets/images/visual2.jpg">
-          <img width="1280" height="1280" alt="" aria-hidden="true" src="assets/images/visual1.jpg">
-          <img width="1080" height="1080" alt="" aria-hidden="true" src="assets/images/visual4.jpg">
-          <img width="1080" height="1350" alt="" aria-hidden="true" src="assets/images/visual3.jpg">
-          <img width="1440" height="1152" alt="" aria-hidden="true" src="assets/images/visual2.jpg">
-          <img width="1280" height="1280" alt="" aria-hidden="true" src="assets/images/visual1.jpg">
-        </div>
-      </div>
+    <p class="lead">Curated branding, campaign posters, and visual design work. Tap any piece to enlarge.</p>
+    <div class="wgrid">
+      <!-- Replace with commercial poster 1 -->
+      <figure class="wcard reveal"><img width="1280" height="1280" alt="Alumni Scientist Recognition Poster" src="assets/images/visual1.jpg"><figcaption><strong>Global Recognition Campaign</strong><span>Brand Identity</span></figcaption></figure>
+      <!-- Replace with commercial poster 2 -->
+      <figure class="wcard reveal"><img width="1440" height="1152" alt="Editorial Achievements &amp; Campaign Visuals" src="assets/images/visual2.jpg"><figcaption><strong>Campaign Achievements Grid</strong><span>Retail Campaign</span></figcaption></figure>
+      <!-- Replace with commercial poster 3 -->
+      <figure class="wcard reveal"><img width="1080" height="1350" alt="Community Event Poster Design" src="assets/images/visual3.jpg"><figcaption><strong>Event Key Visual &amp; Poster</strong><span>Event &amp; Print</span></figcaption></figure>
+      <!-- Replace with commercial poster 4 -->
+      <figure class="wcard reveal"><img width="1080" height="1080" alt="Corporate Partnership Social Visual" src="assets/images/visual4.jpg"><figcaption><strong>Partner Spotlight Frame</strong><span>Corporate Brand</span></figcaption></figure>
+      <!-- Replace with commercial poster 5 -->
+      <figure class="wcard reveal"><img width="1170" height="1460" alt="DataNerdz AI Campaign Competition Poster" src="assets/images/poster-datanerdz.jpg"><figcaption><strong>DataNerdz.ai Launch Promo</strong><span>Digital Campaign</span></figcaption></figure>
+      <!-- Replace with commercial poster 6 -->
+      <figure class="wcard reveal"><img width="1170" height="1453" alt="Executive Panel Conference Poster" src="assets/images/poster-egs-hr.jpg"><figcaption><strong>Conference Visual Direction</strong><span>Social Collateral</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -410,7 +429,48 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
       <div class="card reveal"><div class="n">03</div><h3>You review</h3><p>Watch the first version and tell me what to change.</p></div>
       <div class="card reveal"><div class="n">04</div><h3>Final delivery</h3><p>You receive the final video in the right format for each platform.</p></div>
     </div>
-    <p class="lead" style="margin:34px 0 0">Pricing depends on the project. Message me on WhatsApp for a quote.</p>
+    <div class="pkg">
+      <div class="pcard reveal">
+        <h3>Single Reel Edit</h3>
+        <div class="pprice"><small>Starting from </small>AED 250</div>
+        <p class="psub">Best for promos, launches &amp; product highlights</p>
+        <ul>
+          <li>1 edited 9:16 reel (up to 60s)</li>
+          <li>Color grade &amp; sound design</li>
+          <li>Animated captions</li>
+          <li>48–72 hr delivery</li>
+          <li>1 revision round</li>
+        </ul>
+        <a class="btn" href="https://wa.me/971503196123?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20the%20Single%20Reel%20Edit%20package.">Book Single Reel</a>
+      </div>
+      <div class="pcard pop reveal">
+        <span class="ptag">Most Popular</span>
+        <h3>Monthly Reel Pack</h3>
+        <div class="pprice"><small>Starting from </small>AED 1,800 <small>/ mo</small></div>
+        <p class="psub">Best for restaurants, cafés &amp; retail brands</p>
+        <ul>
+          <li>8–10 edited reels per month</li>
+          <li>Content pacing &amp; hook strategy</li>
+          <li>Consistent brand styling</li>
+          <li>Priority turnaround</li>
+          <li>2 revision rounds per reel</li>
+        </ul>
+        <a class="btn p" href="https://wa.me/971503196123?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20the%20Monthly%20Reel%20Pack.">Book Monthly Pack</a>
+      </div>
+      <div class="pcard reveal">
+        <h3>Shoot + Edit Package</h3>
+        <div class="pprice"><small>Starting from </small>AED 950</div>
+        <p class="psub">On-location UAE commercial shoot &amp; post-production</p>
+        <ul>
+          <li>Half-day on-location shoot (UAE)</li>
+          <li>3–4 ready-to-post edited reels</li>
+          <li>Lighting &amp; audio capture</li>
+          <li>Full color grade &amp; music sync</li>
+        </ul>
+        <a class="btn" href="https://wa.me/971503196123?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20the%20Shoot%20%2B%20Edit%20Package.">Book Shoot + Edit</a>
+      </div>
+    </div>
+    <p class="pnote"><em>Custom quotes available for agencies, real estate walkthroughs, and full brand campaigns.</em></p>
   </div>
 </section>
 
@@ -533,14 +593,14 @@ const onScroll=()=>navEl.classList.toggle('scrolled',scrollY>40);
 onScroll();addEventListener('scroll',onScroll,{passive:true});
 
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
-document.querySelectorAll('.strip img').forEach(i=>i.onclick=()=>{li.src=i.src;lb.style.display='flex'});
+document.querySelectorAll('.wcard').forEach(c=>c.onclick=()=>{li.src=c.querySelector('img').src;lb.style.display='flex'});
 lb.onclick=()=>{lb.style.display='none';li.removeAttribute('src')};
 
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
 const t=`Hi Naseem, I'm ${nm.value} (${bt.value}). I need: ${sv.value}. ${ms.value}`;
 location.href='https://wa.me/971503196123?text='+encodeURIComponent(t)};
 
-if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.ind div,.links a,.stats div').forEach(c=>c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.ind div,.links a,.stats div,.pcard').forEach(c=>c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
 
 const vg=document.getElementById('vg'),vcVideos=[...vg.querySelectorAll('.vc video')];
 const vlb=document.getElementById('vlb'),mvVideo=vlb.querySelector('video'),mvTitle=vlb.querySelector('strong'),mvSub=vlb.querySelector('small');
@@ -600,6 +660,54 @@ if(!atEnd&&n)vg.scrollBy({left:n.getBoundingClientRect().left-gl-22,behavior:'sm
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('active');io.unobserve(x.target)}}),{threshold:.04,rootMargin:'0px 0px -24px 0px'});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+(function(){
+  const c=document.getElementById('dust');
+  if(!c||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const ctx=c.getContext('2d');
+  if(!ctx)return;
+  let w=0,h=0,dpr=1,pts=[],raf=0,mx=0,my=0,tx=0,ty=0;
+  const desk=matchMedia('(hover:hover)').matches;
+  const resize=()=>{
+    dpr=Math.min(devicePixelRatio||1,1.5);
+    w=innerWidth;h=innerHeight;
+    c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=w<=760?15:32;
+    if(pts.length!==n){
+      pts=Array.from({length:n},()=>({
+        x:Math.random()*w,y:Math.random()*h,
+        r:1+Math.random()*1.5,
+        vy:.14+Math.random()*.26,
+        a:.15+Math.random()*.3,
+        ph:Math.random()*6.28,
+        amp:.2+Math.random()*.45,
+        dp:.4+Math.random()*.9
+      }));
+    }
+  };
+  if(desk)addEventListener('mousemove',e=>{tx=(e.clientX/w-.5)*22;ty=(e.clientY/h-.5)*14},{passive:true});
+  const tick=()=>{
+    if(document.hidden){raf=0;return}
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+    ctx.clearRect(0,0,w,h);
+    const t=performance.now()*.0006;
+    for(const p of pts){
+      p.y-=p.vy;
+      p.x+=Math.sin(t+p.ph)*p.amp*.25;
+      if(p.y<-10){p.y=h+10;p.x=Math.random()*w}
+      if(p.x<-10)p.x=w+10;else if(p.x>w+10)p.x=-10;
+      const px=p.x+mx*p.dp,py=p.y+my*p.dp;
+      ctx.globalAlpha=p.a;
+      ctx.fillStyle='#e2c799';
+      ctx.beginPath();ctx.arc(px,py,p.r,0,6.283);ctx.fill();
+    }
+    raf=requestAnimationFrame(tick);
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!raf)raf=requestAnimationFrame(tick)});
+  addEventListener('resize',resize,{passive:true});
+  resize();raf=requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
