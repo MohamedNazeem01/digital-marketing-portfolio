@@ -70,7 +70,7 @@ nav .btn{padding:9px 20px;font-size:13px}
 .btn.p:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(226,199,153,.3)}
 .btn:not(.p):hover{transform:translateY(-2px);background:var(--elev);border-color:var(--line-hover);color:var(--ac2)}
 
-section{padding:106px 0;position:relative}
+section{padding:106px 0;position:relative;scroll-margin-top:96px}
 section + section:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 44px));height:1px;background:linear-gradient(90deg,transparent,rgba(226,199,153,.22),transparent);pointer-events:none}
 .eyebrow{color:var(--ac);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-weight:600}
 .eyebrow:before{content:"";width:28px;height:1px;background:rgba(226,199,153,.6)}
@@ -79,7 +79,7 @@ h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-
 h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-spacing:-.03em;font-weight:600}
 .lead{color:var(--mu);max-width:640px;margin-bottom:44px;font-size:17px}
 
-#hero{min-height:calc(100vh - 74px);display:flex;align-items:center;padding:56px 0 84px;overflow:hidden}
+#hero{min-height:calc(100vh - 74px);display:flex;align-items:center;padding:88px 0 84px;overflow:hidden}
 #hero:after,#contact:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 68% 58% at 50% 42%,rgba(226,199,153,.07),transparent 72%);z-index:0}
 #hero .w,#contact .w{z-index:1}
 
@@ -90,11 +90,10 @@ h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-s
 #hero p{color:var(--mu);font-size:18px;max-width:520px;margin:24px 0 34px}
 .row{display:flex;gap:14px;flex-wrap:wrap}
 
-.col{position:relative;height:410px;min-width:0}
+.col{position:relative;height:380px;min-width:0}
 .col img{position:absolute;height:auto;background:var(--poster);border-radius:18px;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 56px rgba(0,0,0,.7);object-fit:contain;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .38s ease,border-color .35s ease,box-shadow .35s ease;animation:bob 5.8s ease-in-out infinite}
-.col img:nth-child(1){top:36px;left:0;width:44%;aspect-ratio:1170/1460;transform:rotate(-3deg);z-index:2}
-.col img:nth-child(2){top:12px;left:30%;width:40%;aspect-ratio:9/16;transform:rotate(0deg);animation-delay:-1.9s;z-index:4;box-shadow:0 30px 72px rgba(0,0,0,.85);border-color:rgba(226,199,153,.24)}
-.col img:nth-child(3){top:36px;right:0;width:44%;aspect-ratio:1170/1453;transform:rotate(3deg);animation-delay:-3.8s;z-index:3}
+.col img:nth-child(1){top:12px;left:0;width:47%;aspect-ratio:1170/1460;transform:rotate(-3deg);z-index:2}
+.col img:nth-child(2){top:40px;right:0;width:47%;aspect-ratio:1170/1453;transform:rotate(3deg);animation-delay:-2.4s;z-index:3}
 .col:hover img{opacity:.75}
 .col img:hover{opacity:1!important;z-index:20;transform:rotate(0deg) scale(1.05);border-color:var(--ac);box-shadow:0 28px 72px rgba(0,0,0,.86),0 0 28px rgba(226,199,153,.28);animation-play-state:paused}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
@@ -141,7 +140,7 @@ h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-s
 .wcard figcaption strong{display:block;font-size:15px;font-weight:600;color:var(--tx);line-height:1.3}
 .wcard figcaption span{display:inline-block;margin-top:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600}
 
-.pkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:46px;align-items:stretch}
+.pkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:68px;align-items:stretch}
 .pcard{background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:30px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
 .pcard:hover{border-color:var(--line-hover);background:var(--elev);transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 26px rgba(226,199,153,.12)}
 .pcard.pop{border-color:rgba(226,199,153,.42);background:rgba(226,199,153,.035);box-shadow:0 20px 54px rgba(0,0,0,.5),0 0 28px rgba(226,199,153,.08)}
@@ -239,10 +238,10 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   .pkg{grid-template-columns:1fr}
 }
 @media(max-width:860px){
-  section{padding:76px 0}
-  #hero{min-height:auto;padding:38px 0 68px}
+  section{padding:76px 0;scroll-margin-top:84px}
+  #hero{min-height:auto;padding:64px 0 68px}
   .hg{grid-template-columns:1fr;gap:42px}
-  .col{height:400px;max-width:520px;width:100%;margin:0 auto}
+  .col{height:350px;max-width:520px;width:100%;margin:0 auto}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .me{grid-template-columns:1fr}
   .me img{max-width:340px;margin:0 auto}
@@ -256,7 +255,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   .logo{font-size:11px;letter-spacing:.08em;gap:6px}
   .logo small{font-size:11px}
   nav .btn{padding:8px 14px;font-size:12px}
-  .col{height:310px}
+  .col{height:260px}
   .stats{grid-template-columns:1fr}
   .wgrid{grid-template-columns:1fr}
 }
@@ -305,14 +304,13 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
       <div class="col">
         <!-- Replace with commercial hero poster 1 -->
         <img width="1170" height="1460" alt="DataNerdz AI CV Champ competition poster" src="assets/images/poster-datanerdz.jpg">
-        <img width="270" height="480" alt="Retail product promo reel thumbnail frame" src="assets/images/poster1.jpg">
         <!-- Replace with commercial hero poster 2 -->
         <img width="1170" height="1453" alt="EGS Pillay Campus to Corporate HR Conference poster" src="assets/images/poster-egs-hr.jpg">
       </div>
     </div>
     <div class="stats">
       <div class="reveal"><b>3+ Years</b><span>Video &amp; Digital Marketing</span></div>
-      <div class="reveal"><b>48–72 hr</b><span>Standard Reel Turnaround</span></div>
+      <div class="reveal"><b>12–24 hr</b><span>Standard Reel Turnaround</span></div>
       <div class="reveal"><b>9:16 &amp; 16:9</b><span>Ready-to-Post Formats</span></div>
       <div class="reveal"><b>UAE</b><span>On-Location &amp; Remote</span></div>
     </div>
@@ -419,6 +417,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
 </section>
 
 <section id="how" class="alt">
+  <span id="how-it-works" style="position:absolute;top:0;scroll-margin-top:96px"></span>
   <div class="w reveal">
     <div class="eyebrow">05 / How It Works</div>
     <h2>Simple process, clear results</h2>
@@ -438,7 +437,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
           <li>1 edited 9:16 reel (up to 60s)</li>
           <li>Color grade &amp; sound design</li>
           <li>Animated captions</li>
-          <li>48–72 hr delivery</li>
+          <li>12–24 hr delivery</li>
           <li>1 revision round</li>
         </ul>
         <a class="btn" href="https://wa.me/971503196123?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20the%20Single%20Reel%20Edit%20package.">Book Single Reel</a>
