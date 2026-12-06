@@ -100,8 +100,8 @@ h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-s
 
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:68px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .stats div{background:var(--surface);padding:26px 20px;text-align:center;position:relative;overflow:hidden;transition:background-color .3s}
-.stats div:before,.card:before,.ind div:before,.links a:before,.pcard:before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),rgba(226,199,153,.04),transparent 62%);opacity:0;transition:opacity .3s ease;pointer-events:none}
-.stats div:hover:before,.card:hover:before,.ind div:hover:before,.links a:hover:before,.pcard:hover:before{opacity:1}
+.stats div:before,.card:before,.ind div:before,.links a:before,.pj:before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),rgba(226,199,153,.04),transparent 62%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.stats div:hover:before,.card:hover:before,.ind div:hover:before,.links a:hover:before,.pj:hover:before{opacity:1}
 .stats div:hover{background:var(--elev)}
 .stats b{display:block;font-size:clamp(22px,2.5vw,28px);font-weight:700;line-height:1.15;margin-bottom:6px;background:linear-gradient(135deg,#f5f2eb,#e2c799);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats span{font-size:13px;color:var(--mu);display:block}
@@ -217,9 +217,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
 .grid .reveal:nth-child(5),.ind .reveal:nth-child(5){transition-delay:320ms,320ms,0ms,0ms,0ms}
 .grid .reveal:nth-child(6){transition-delay:400ms,400ms,0ms,0ms,0ms}
 .grid .reveal:nth-child(7){transition-delay:480ms,480ms,0ms,0ms,0ms}
-.card.reveal:hover,.ind .reveal:hover,.stats .reveal:hover{transition-delay:0ms!important}
+.card.reveal:hover,.ind .reveal:hover,.stats .reveal:hover,.pj.reveal:hover{transition-delay:0ms!important}
 
-@media(max-width:960px){nav ul{display:none}}
+.dwrap{display:grid;gap:22px}
+.pj{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:center}
+.pj:hover{border-color:var(--line-hover);background:var(--elev);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 26px rgba(226,199,153,.12)}
+.pj>*{position:relative}
+.tg{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:600;margin-bottom:10px}
+.pj h3{font-size:clamp(21px,2.3vw,26px);font-weight:600;margin-bottom:12px;color:var(--tx)}
+.pj p{color:var(--mu);font-size:15.5px;line-height:1.65}
+.im.one{display:flex;justify-content:center}
+.im.one .cimg{max-width:460px}
+.im.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.im.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cimg{border-radius:14px;border:1px solid var(--line);width:100%;height:auto;display:block;cursor:zoom-in;background:var(--poster);transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s ease,box-shadow .35s ease}
+.cimg:hover{border-color:var(--line-hover);transform:translateY(-3px) scale(1.015);box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 20px rgba(226,199,153,.18)}
+
+@media(max-width:1040px){nav ul{display:none}}
 @media(max-width:860px){
   section{padding:76px 0;scroll-margin-top:84px}
   #hero{min-height:auto;padding:64px 0 68px}
@@ -228,6 +242,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .me{grid-template-columns:1fr}
   .me img{max-width:340px;margin:0 auto}
+  .pj{grid-template-columns:1fr;gap:24px;padding:24px}
+  .im.three{gap:8px}
 }
 @media(max-width:760px){
   .vg .vc{height:380px}
@@ -265,6 +281,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
       <li><a href="#industries">Industries</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#videos">Videos</a></li>
+      <li><a href="#design">Design</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#about">Experience</a></li>
     </ul>
@@ -408,10 +425,55 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
   </div>
 </section>
 
-<section id="how" class="alt">
+<section id="design" class="alt">
+  <div class="w reveal">
+    <div class="eyebrow">05 / Design Work</div>
+    <h2>Infographics, brochures &amp; carousels</h2>
+    <p class="lead">Print and social designs I created. Tap any image to enlarge.</p>
+    <div class="dwrap">
+      <div class="pj reveal">
+        <div>
+          <span class="tg">Infographic · Design assignment</span>
+          <h3>Understanding Agentic AI</h3>
+          <p>A one-page infographic that explains the three pillars of agentic AI: perception, reasoning and action.</p>
+        </div>
+        <div class="im one">
+          <img class="cimg" loading="lazy" width="1000" height="1000" alt="Understanding Agentic AI infographic with the three pillars: perception, reasoning and action" src="assets/images/design/infographic.jpg">
+        </div>
+      </div>
+      <div class="pj reveal">
+        <div>
+          <span class="tg">Brochure · Design assignment</span>
+          <h3>Agentic AI Saksham campus brochure</h3>
+          <p>A four-page brochure for a campus AI program, covering the benefits, the programs and tools, and a call to action.</p>
+        </div>
+        <div class="im two">
+          <img class="cimg" loading="lazy" width="1600" height="1132" alt="Agentic AI Saksham brochure cover page" src="assets/images/design/brochure-1.jpg">
+          <img class="cimg" loading="lazy" width="1600" height="1132" alt="Brochure page 2: why host the program" src="assets/images/design/brochure-2.jpg">
+          <img class="cimg" loading="lazy" width="1600" height="1132" alt="Brochure page 3: programs, tools and learning experience" src="assets/images/design/brochure-3.jpg">
+          <img class="cimg" loading="lazy" width="1600" height="1132" alt="Brochure page 4: credibility and call to action" src="assets/images/design/brochure-4.jpg">
+        </div>
+      </div>
+      <div class="pj reveal">
+        <div>
+          <span class="tg">LinkedIn carousel · Concept design</span>
+          <h3>Nexora engineering carousel</h3>
+          <p>A three-slide LinkedIn carousel concept for a sample engineering-services brand. The figures shown in the slides are sample content.</p>
+        </div>
+        <div class="im three">
+          <img class="cimg" loading="lazy" width="1080" height="1080" alt="Nexora LinkedIn carousel slide 1: cover" src="assets/images/design/carousel-1.jpg">
+          <img class="cimg" loading="lazy" width="1080" height="1080" alt="Nexora LinkedIn carousel slide 2: solution" src="assets/images/design/carousel-2.jpg">
+          <img class="cimg" loading="lazy" width="1080" height="1080" alt="Nexora LinkedIn carousel slide 3: call to action" src="assets/images/design/carousel-3.jpg">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
   <span id="how-it-works" style="position:absolute;top:0;scroll-margin-top:96px"></span>
   <div class="w reveal">
-    <div class="eyebrow">05 / How It Works</div>
+    <div class="eyebrow">06 / How It Works</div>
     <h2>Simple process, clear results</h2>
     <p class="lead">From your first message to final delivery in four steps.</p>
     <div class="grid">
@@ -423,9 +485,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
   </div>
 </section>
 
-<section id="about">
+<section id="about" class="alt">
   <div class="w reveal">
-    <div class="eyebrow">06 / Experience</div>
+    <div class="eyebrow">07 / Experience</div>
     <h2>Background</h2>
     <p class="lead">Marketing and creative experience across freelance, startup and institutional brands.</p>
     <div class="tl">
@@ -466,9 +528,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
   </div>
 </section>
 
-<section id="tools" class="alt">
+<section id="tools">
   <div class="w reveal">
-    <div class="eyebrow">07 / Tools</div>
+    <div class="eyebrow">08 / Tools</div>
     <h2>Software I work with</h2>
     <br>
     <div class="tools2">
@@ -505,9 +567,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
   </div>
 </section>
 
-<section id="contact">
+<section id="contact" class="alt">
   <div class="w reveal">
-    <div class="eyebrow">08 / Contact</div>
+    <div class="eyebrow">09 / Contact</div>
     <h2>Tell me about your project</h2>
     <p class="lead">Pick your industry and service below to open a pre-filled WhatsApp brief. I handle freelance projects in dedicated evening and weekend slots—share your target deadline upfront so I can confirm turnaround.</p>
     <div class="cwrap">
@@ -541,14 +603,14 @@ const onScroll=()=>navEl.classList.toggle('scrolled',scrollY>40);
 onScroll();addEventListener('scroll',onScroll,{passive:true});
 
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
-document.querySelectorAll('.wcard').forEach(c=>c.onclick=()=>{li.src=c.querySelector('img').src;lb.style.display='flex'});
-lb.onclick=()=>{lb.style.display='none';li.removeAttribute('src')};
+document.querySelectorAll('.wcard img,.cimg').forEach(i=>i.onclick=()=>{li.src=i.src;li.alt=i.alt||'';lb.style.display='flex'});
+lb.onclick=()=>{lb.style.display='none';li.removeAttribute('src');li.alt=''};
 
 document.getElementById('f').onsubmit=e=>{e.preventDefault();
 const t=`Hi Naseem, I'm ${nm.value} (${bt.value}). I need: ${sv.value}. ${ms.value}`;
 location.href='https://wa.me/971503196123?text='+encodeURIComponent(t)};
 
-if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.ind div,.links a,.stats div').forEach(c=>c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.ind div,.links a,.stats div,.pj').forEach(c=>c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
 
 const vg=document.getElementById('vg'),vcVideos=[...vg.querySelectorAll('.vc video')];
 const vlb=document.getElementById('vlb'),mvVideo=vlb.querySelector('video'),mvTitle=vlb.querySelector('strong'),mvSub=vlb.querySelector('small');
