@@ -131,29 +131,17 @@ h2{font-size:clamp(32px,4.8vw,54px);line-height:1.06;margin-bottom:16px;letter-s
 .me p{color:var(--mu);margin-bottom:26px;font-size:17px;max-width:580px}
 .me h2 em{display:inline-block}
 
-.wgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.wcard{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--poster);aspect-ratio:4/5;cursor:zoom-in;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .35s ease,box-shadow .35s ease}
+.wmarq{overflow:hidden;margin:0 -22px;padding:12px 0;-webkit-mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent)}
+.wtrk{display:flex;gap:20px;width:max-content;padding:10px 0;animation:marquee 32s linear infinite;will-change:transform}
+.wmarq:hover .wtrk{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.wcard{position:relative;flex:none;width:320px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--poster);aspect-ratio:4/5;cursor:zoom-in;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .35s ease,box-shadow .35s ease}
 .wcard:hover{transform:translateY(-6px);border-color:var(--line-hover);box-shadow:0 24px 54px rgba(0,0,0,.7),0 0 26px rgba(226,199,153,.16)}
 .wcard img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .55s cubic-bezier(.16,1,.3,1)}
 .wcard:hover img{transform:scale(1.06)}
 .wcard figcaption{position:absolute;left:0;right:0;bottom:0;padding:58px 18px 16px;background:linear-gradient(to top,rgba(7,7,9,.94) 0%,rgba(7,7,9,.72) 55%,transparent 100%);pointer-events:none}
 .wcard figcaption strong{display:block;font-size:15px;font-weight:600;color:var(--tx);line-height:1.3}
 .wcard figcaption span{display:inline-block;margin-top:5px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:600}
-
-.pkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:68px;align-items:stretch}
-.pcard{background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;padding:30px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
-.pcard:hover{border-color:var(--line-hover);background:var(--elev);transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 26px rgba(226,199,153,.12)}
-.pcard.pop{border-color:rgba(226,199,153,.42);background:rgba(226,199,153,.035);box-shadow:0 20px 54px rgba(0,0,0,.5),0 0 28px rgba(226,199,153,.08)}
-.ptag{position:absolute;top:20px;right:20px;padding:4px 11px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#070709;background:linear-gradient(135deg,#f3dfb6,#d4af7a)}
-.pcard h3{font-size:20px;font-weight:600;color:var(--tx);margin-bottom:8px;padding-right:84px}
-.pprice{font-family:"Plus Jakarta Sans",sans-serif;font-size:24px;font-weight:700;color:var(--ac);letter-spacing:-.02em;margin-bottom:8px}
-.pprice small{font-size:13px;font-weight:500;color:var(--mu)}
-.psub{font-size:13.5px;color:var(--mu);margin-bottom:20px;line-height:1.45}
-.pcard ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:9px;flex:1}
-.pcard li{font-size:14px;color:rgba(245,242,235,.84);padding-left:18px;position:relative}
-.pcard li:before{content:"✦";position:absolute;left:0;top:1px;font-size:10px;color:var(--ac)}
-.pcard .btn{width:100%}
-.pnote{margin-top:26px;color:var(--mu);font-size:14px;text-align:center}
 
 .vw{position:relative;margin:0 -22px}
 .vg{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:20px 22px 28px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
@@ -208,7 +196,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line-hov
 .links small{display:block;color:var(--ac);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .links span{color:var(--tx);font-size:15px;word-break:break-word}
 
-footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:var(--mu);font-size:13px}
 #lb{position:fixed;inset:0;background:rgba(7,7,9,.94);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;z-index:70;cursor:zoom-out;padding:20px}
 #lb img{max-width:92%;max-height:90%;border-radius:16px;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.85)}
 
@@ -224,19 +211,15 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
 .reveal.active{opacity:1;transform:none}
-.stats .reveal:nth-child(2),.grid .reveal:nth-child(2),.ind .reveal:nth-child(2),.tl .reveal:nth-child(2),.wgrid .reveal:nth-child(2),.pkg .reveal:nth-child(2){transition-delay:80ms,80ms,0ms,0ms,0ms}
-.stats .reveal:nth-child(3),.grid .reveal:nth-child(3),.ind .reveal:nth-child(3),.tl .reveal:nth-child(3),.wgrid .reveal:nth-child(3),.pkg .reveal:nth-child(3){transition-delay:160ms,160ms,0ms,0ms,0ms}
-.stats .reveal:nth-child(4),.grid .reveal:nth-child(4),.ind .reveal:nth-child(4),.tl .reveal:nth-child(4),.wgrid .reveal:nth-child(4){transition-delay:240ms,240ms,0ms,0ms,0ms}
-.grid .reveal:nth-child(5),.ind .reveal:nth-child(5),.wgrid .reveal:nth-child(5){transition-delay:320ms,320ms,0ms,0ms,0ms}
-.grid .reveal:nth-child(6),.wgrid .reveal:nth-child(6){transition-delay:400ms,400ms,0ms,0ms,0ms}
+.stats .reveal:nth-child(2),.grid .reveal:nth-child(2),.ind .reveal:nth-child(2),.tl .reveal:nth-child(2){transition-delay:80ms,80ms,0ms,0ms,0ms}
+.stats .reveal:nth-child(3),.grid .reveal:nth-child(3),.ind .reveal:nth-child(3),.tl .reveal:nth-child(3){transition-delay:160ms,160ms,0ms,0ms,0ms}
+.stats .reveal:nth-child(4),.grid .reveal:nth-child(4),.ind .reveal:nth-child(4),.tl .reveal:nth-child(4){transition-delay:240ms,240ms,0ms,0ms,0ms}
+.grid .reveal:nth-child(5),.ind .reveal:nth-child(5){transition-delay:320ms,320ms,0ms,0ms,0ms}
+.grid .reveal:nth-child(6){transition-delay:400ms,400ms,0ms,0ms,0ms}
 .grid .reveal:nth-child(7){transition-delay:480ms,480ms,0ms,0ms,0ms}
-.card.reveal:hover,.ind .reveal:hover,.stats .reveal:hover,.wcard.reveal:hover,.pcard.reveal:hover{transition-delay:0ms!important}
+.card.reveal:hover,.ind .reveal:hover,.stats .reveal:hover{transition-delay:0ms!important}
 
-@media(max-width:960px){
-  nav ul{display:none}
-  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pkg{grid-template-columns:1fr}
-}
+@media(max-width:960px){nav ul{display:none}}
 @media(max-width:860px){
   section{padding:76px 0;scroll-margin-top:84px}
   #hero{min-height:auto;padding:64px 0 68px}
@@ -249,6 +232,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
 @media(max-width:760px){
   .vg .vc{height:380px}
   .ar{display:none}
+  .wcard{width:255px}
 }
 @media(max-width:520px){
   nav .w{padding:0 8px 0 16px;height:54px}
@@ -257,11 +241,10 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   nav .btn{padding:8px 14px;font-size:12px}
   .col{height:260px}
   .stats{grid-template-columns:1fr}
-  .wgrid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
-  .ttrk,.mq div,.col img,.orb{animation:none}
-  .tools2{overflow-x:auto}
+  .wtrk,.ttrk,.mq div,.col img,.orb{animation:none}
+  .wmarq,.tools2{overflow-x:auto}
   .reveal,.vc{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -372,20 +355,29 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   <div class="w reveal">
     <div class="eyebrow">03 / Visual Work</div>
     <h2>Selected visuals</h2>
-    <p class="lead">Curated branding, campaign posters, and visual design work. Tap any piece to enlarge.</p>
-    <div class="wgrid">
-      <!-- Replace with commercial poster 1 -->
-      <figure class="wcard reveal"><img width="1280" height="1280" alt="Alumni Scientist Recognition Poster" src="assets/images/visual1.jpg"><figcaption><strong>Global Recognition Campaign</strong><span>Brand Identity</span></figcaption></figure>
-      <!-- Replace with commercial poster 2 -->
-      <figure class="wcard reveal"><img width="1440" height="1152" alt="Editorial Achievements &amp; Campaign Visuals" src="assets/images/visual2.jpg"><figcaption><strong>Campaign Achievements Grid</strong><span>Retail Campaign</span></figcaption></figure>
-      <!-- Replace with commercial poster 3 -->
-      <figure class="wcard reveal"><img width="1080" height="1350" alt="Community Event Poster Design" src="assets/images/visual3.jpg"><figcaption><strong>Event Key Visual &amp; Poster</strong><span>Event &amp; Print</span></figcaption></figure>
-      <!-- Replace with commercial poster 4 -->
-      <figure class="wcard reveal"><img width="1080" height="1080" alt="Corporate Partnership Social Visual" src="assets/images/visual4.jpg"><figcaption><strong>Partner Spotlight Frame</strong><span>Corporate Brand</span></figcaption></figure>
-      <!-- Replace with commercial poster 5 -->
-      <figure class="wcard reveal"><img width="1170" height="1460" alt="DataNerdz AI Campaign Competition Poster" src="assets/images/poster-datanerdz.jpg"><figcaption><strong>DataNerdz.ai Launch Promo</strong><span>Digital Campaign</span></figcaption></figure>
-      <!-- Replace with commercial poster 6 -->
-      <figure class="wcard reveal"><img width="1170" height="1453" alt="Executive Panel Conference Poster" src="assets/images/poster-egs-hr.jpg"><figcaption><strong>Conference Visual Direction</strong><span>Social Collateral</span></figcaption></figure>
+    <p class="lead">Curated branding, campaign posters, and visual design work. Hover to pause, tap any piece to enlarge.</p>
+    <div class="wmarq">
+      <div class="wtrk">
+        <!-- Replace with commercial poster 1 -->
+        <figure class="wcard"><img width="1280" height="1280" alt="Alumni Scientist Recognition Poster" src="assets/images/visual1.jpg"><figcaption><strong>Global Recognition Campaign</strong><span>Brand Identity</span></figcaption></figure>
+        <!-- Replace with commercial poster 2 -->
+        <figure class="wcard"><img width="1440" height="1152" alt="Editorial Achievements &amp; Campaign Visuals" src="assets/images/visual2.jpg"><figcaption><strong>Campaign Achievements Grid</strong><span>Retail Campaign</span></figcaption></figure>
+        <!-- Replace with commercial poster 3 -->
+        <figure class="wcard"><img width="1080" height="1350" alt="Community Event Poster Design" src="assets/images/visual3.jpg"><figcaption><strong>Event Key Visual &amp; Poster</strong><span>Event &amp; Print</span></figcaption></figure>
+        <!-- Replace with commercial poster 4 -->
+        <figure class="wcard"><img width="1080" height="1080" alt="Corporate Partnership Social Visual" src="assets/images/visual4.jpg"><figcaption><strong>Partner Spotlight Frame</strong><span>Corporate Brand</span></figcaption></figure>
+        <!-- Replace with commercial poster 5 -->
+        <figure class="wcard"><img width="1170" height="1460" alt="DataNerdz AI Campaign Competition Poster" src="assets/images/poster-datanerdz.jpg"><figcaption><strong>DataNerdz.ai Launch Promo</strong><span>Digital Campaign</span></figcaption></figure>
+        <!-- Replace with commercial poster 6 -->
+        <figure class="wcard"><img width="1170" height="1453" alt="Executive Panel Conference Poster" src="assets/images/poster-egs-hr.jpg"><figcaption><strong>Conference Visual Direction</strong><span>Social Collateral</span></figcaption></figure>
+        <!-- Seamless marquee loop duplicate -->
+        <figure class="wcard" aria-hidden="true"><img width="1280" height="1280" alt="" src="assets/images/visual1.jpg"><figcaption><strong>Global Recognition Campaign</strong><span>Brand Identity</span></figcaption></figure>
+        <figure class="wcard" aria-hidden="true"><img width="1440" height="1152" alt="" src="assets/images/visual2.jpg"><figcaption><strong>Campaign Achievements Grid</strong><span>Retail Campaign</span></figcaption></figure>
+        <figure class="wcard" aria-hidden="true"><img width="1080" height="1350" alt="" src="assets/images/visual3.jpg"><figcaption><strong>Event Key Visual &amp; Poster</strong><span>Event &amp; Print</span></figcaption></figure>
+        <figure class="wcard" aria-hidden="true"><img width="1080" height="1080" alt="" src="assets/images/visual4.jpg"><figcaption><strong>Partner Spotlight Frame</strong><span>Corporate Brand</span></figcaption></figure>
+        <figure class="wcard" aria-hidden="true"><img width="1170" height="1460" alt="" src="assets/images/poster-datanerdz.jpg"><figcaption><strong>DataNerdz.ai Launch Promo</strong><span>Digital Campaign</span></figcaption></figure>
+        <figure class="wcard" aria-hidden="true"><img width="1170" height="1453" alt="" src="assets/images/poster-egs-hr.jpg"><figcaption><strong>Conference Visual Direction</strong><span>Social Collateral</span></figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -428,48 +420,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
       <div class="card reveal"><div class="n">03</div><h3>You review</h3><p>Watch the first version and tell me what to change.</p></div>
       <div class="card reveal"><div class="n">04</div><h3>Final delivery</h3><p>You receive the final video in the right format for each platform.</p></div>
     </div>
-    <div class="pkg">
-      <div class="pcard reveal">
-        <h3>Single Reel Edit</h3>
-        <div class="pprice"><small>Starting from </small>AED 250</div>
-        <p class="psub">Best for promos, launches &amp; product highlights</p>
-        <ul>
-          <li>1 edited 9:16 reel (up to 60s)</li>
-          <li>Color grade &amp; sound design</li>
-          <li>Animated captions</li>
-          <li>12–24 hr delivery</li>
-          <li>1 revision round</li>
-        </ul>
-        <a class="btn" href="https://wa.me/971503196123?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20the%20Single%20Reel%20Edit%20package.">Book Single Reel</a>
-      </div>
-      <div class="pcard pop reveal">
-        <span class="ptag">Most Popular</span>
-        <h3>Monthly Reel Pack</h3>
-        <div class="pprice"><small>Starting from </small>AED 1,800 <small>/ mo</small></div>
-        <p class="psub">Best for restaurants, cafés &amp; retail brands</p>
-        <ul>
-          <li>8–10 edited reels per month</li>
-          <li>Content pacing &amp; hook strategy</li>
-          <li>Consistent brand styling</li>
-          <li>Priority turnaround</li>
-          <li>2 revision rounds per reel</li>
-        </ul>
-        <a class="btn p" href="https://wa.me/971503196123?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20the%20Monthly%20Reel%20Pack.">Book Monthly Pack</a>
-      </div>
-      <div class="pcard reveal">
-        <h3>Shoot + Edit Package</h3>
-        <div class="pprice"><small>Starting from </small>AED 950</div>
-        <p class="psub">On-location UAE commercial shoot &amp; post-production</p>
-        <ul>
-          <li>Half-day on-location shoot (UAE)</li>
-          <li>3–4 ready-to-post edited reels</li>
-          <li>Lighting &amp; audio capture</li>
-          <li>Full color grade &amp; music sync</li>
-        </ul>
-        <a class="btn" href="https://wa.me/971503196123?text=Hi%20Mohamed%2C%20I%27m%20interested%20in%20the%20Shoot%20%2B%20Edit%20Package.">Book Shoot + Edit</a>
-      </div>
-    </div>
-    <p class="pnote"><em>Custom quotes available for agencies, real estate walkthroughs, and full brand campaigns.</em></p>
   </div>
 </section>
 
@@ -577,7 +527,6 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
   </div>
 </section>
 
-<footer>© 2026 Mohamed Naseem · nazee.studio · UAE Freelance Video Editing &amp; Digital Marketing</footer>
 <div id="lb"><img alt=""></div>
 <div id="vlb" aria-modal="true" role="dialog" aria-label="Video player">
   <div class="vbox">
@@ -599,7 +548,7 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();
 const t=`Hi Naseem, I'm ${nm.value} (${bt.value}). I need: ${sv.value}. ${ms.value}`;
 location.href='https://wa.me/971503196123?text='+encodeURIComponent(t)};
 
-if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.ind div,.links a,.stats div,.pcard').forEach(c=>c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.card,.ind div,.links a,.stats div').forEach(c=>c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
 
 const vg=document.getElementById('vg'),vcVideos=[...vg.querySelectorAll('.vc video')];
 const vlb=document.getElementById('vlb'),mvVideo=vlb.querySelector('video'),mvTitle=vlb.querySelector('strong'),mvSub=vlb.querySelector('small');
